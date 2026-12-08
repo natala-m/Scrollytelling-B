@@ -1,0 +1,521 @@
+:root {
+      --bg-canvas: #F4F1EA;
+      --surface-card: #FFFFFF;
+      --border-hairline: #DCD6CA;
+      --border-card: #E6E0D5;
+      --ink-strong: #1A1917;
+      --ink-body: #2E2B27;
+      --ink-muted: #6E6960;
+      --cobalt: #1D4ED8;
+      --cobalt-soft: rgba(29, 78, 216, 0.12);
+      --orange: #D95D24;
+      --orange-soft: rgba(217, 93, 36, 0.12);
+      --stone-bar: #A8A298;
+      --stone-track: #E7E2D8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background-color: var(--bg-canvas);
+      color: var(--ink-strong);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-strong);
+      overflow-x: hidden;
+    }
+
+    svg text {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* ==================== EKRAN 1: CZYSTA, WYŚRODKOWANA OKŁADKA (100vh) ==================== */
+    .hero-section {
+      min-height: 100vh;
+      width: 100%;
+      background-color: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 64px clamp(24px, 5vw, 64px);
+      position: relative;
+    }
+
+    .hero-center {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .hero-title {
+      font-size: clamp(46px, 6.8vw, 84px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--ink-strong);
+      margin: 0;
+    }
+
+    .hero-title .line-cobalt {
+      color: var(--cobalt);
+    }
+
+    .hero-title .line-orange {
+      color: var(--orange);
+    }
+
+    .hero-deck {
+      font-size: clamp(18px, 2.1vw, 22px);
+      font-weight: 400;
+      line-height: 1.6;
+      color: var(--ink-body);
+      max-width: 560px;
+      margin: 0;
+    }
+
+    .hero-cta {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background-color: var(--ink-strong);
+      color: var(--bg-canvas);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background-color: var(--cobalt);
+      transform: translateY(2px);
+    }
+
+    /* ==================== EKRANY 2–6: JEDNOLITE TŁO + KARTY TEKSTU I WOLNY WYKRES ==================== */
+    .scrolly-section {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-canvas);
+    }
+
+    .scrolly-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3.5vw, 48px);
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(28px, 4vw, 60px);
+      position: relative;
+    }
+
+    /* Lewa kolumna: czyste, lekkie karty narracji bez kresek */
+    .scrolly-narrative {
+      width: 41%;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .step {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 36px 0;
+    }
+
+    /* Dodatkowy oddech na dole ostatniego kroku, aby karta swobodnie przesuwała się w górę przy wyjściu ze sceny */
+    .step[data-step="6"] {
+      padding-bottom: 18vh;
+    }
+
+    .step-card {
+      width: 100%;
+      background-color: var(--surface-card);
+      border-radius: 18px;
+      padding: 28px 32px;
+      opacity: 0.35;
+      transform: translateY(8px);
+      box-shadow: 0 2px 10px rgba(26, 25, 23, 0.03);
+      transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: translateY(0);
+      box-shadow: 0 18px 40px rgba(26, 25, 23, 0.07);
+    }
+
+    /* Prawa kolumna: WYKRES BEZ PROSTOKĄTA I BEZ KRESEK — bezpośrednio na ciepłym papierowym tle */
+    .scrolly-graphic {
+      width: 59%;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 0;
+    }
+
+    .chart-shell {
+      width: 100%;
+      transition: opacity 0.45s ease, filter 0.45s ease, transform 0.45s ease;
+    }
+
+    .scrolly-graphic.is-dimmed .chart-shell {
+      opacity: 0.14;
+      filter: blur(5px);
+      transform: scale(0.985);
+    }
+
+    .chart-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .chart-caption {
+      font-size: clamp(22px, 2.2vw, 28px);
+      font-weight: 800;
+      color: var(--ink-strong);
+      margin: 0;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .chart-unit {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .step-p {
+      font-size: 20px;
+      font-weight: 450;
+      line-height: 1.72;
+      color: var(--ink-strong);
+      margin: 0;
+      /* Czyste wyrównanie do lewej bez "dziur" i bez dzielenia wyrazów */
+      text-align: left;
+      text-wrap: pretty;
+      hyphens: none;
+      -webkit-hyphens: none;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .step-p + .step-p {
+      margin-top: 18px;
+    }
+
+    /* Kolorowe zakotwiczenie pojęć bez przesuwania lewej krawędzi tekstu */
+    .hl-cobalt {
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    .hl-orange {
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    /* Wyróżnione zdanie zwrotne (Krok 3B) — przełamuje ciągły tekst i zapowiada drugą krzywą */
+    .step-turning-point {
+      margin: 18px 0 0 0;
+      padding: 0;
+      border-left: none;
+      font-size: 20px;
+      font-weight: 450;
+      line-height: 1.72;
+      color: var(--ink-strong);
+      text-align: left;
+      text-wrap: pretty;
+    }
+
+    .step-turning-point strong {
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    /* Pauza narracyjna (Krok 5A) */
+    .step-pause {
+      min-height: 75vh;
+    }
+
+    .pause-inner {
+      width: 100%;
+      padding: 16px 8px;
+      opacity: 0.28;
+      transform: translateY(10px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .step-pause.is-active .pause-inner {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-pause.is-dismissed .pause-inner {
+      opacity: 0;
+      transform: translateY(-18px);
+      pointer-events: none;
+    }
+
+    .pause-question {
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: var(--ink-strong);
+      margin: 0 0 18px 0;
+    }
+
+    .pause-rule {
+      display: block;
+      width: 56px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--orange);
+    }
+
+    /* Scena wykresów SVG (jedna scena naraz, bez nakładania się) */
+    .chart-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 760 / 500;
+      max-height: 76vh;
+    }
+
+    .scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      overflow: visible;
+    }
+
+    .scene-svg.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .svg-fade {
+      transition: opacity 0.45s ease;
+    }
+
+    .line-draw {
+      transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .bar-fill {
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-group,
+    .lollipop-group {
+      cursor: pointer;
+    }
+
+    .lollipop-hover-bg {
+      fill: transparent;
+      transition: fill 0.2s ease;
+    }
+
+    .lollipop-group:hover .lollipop-hover-bg {
+      fill: rgba(26, 25, 23, 0.045);
+    }
+
+    .lollipop-stem {
+      transition: x2 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lollipop-dot {
+      transition: cx 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pulseRing {
+      0% {
+        r: 6;
+        opacity: 0.75;
+      }
+      100% {
+        r: 20;
+        opacity: 0;
+      }
+    }
+
+    .pulse-ring {
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+
+    /* Tooltip wykresów */
+    #chart-tooltip {
+      position: fixed;
+      z-index: 100;
+      pointer-events: none;
+      background-color: var(--ink-strong);
+      color: var(--bg-canvas);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      box-shadow: 0 12px 28px rgba(26, 25, 23, 0.22);
+      transform: translate(-50%, -100%);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    #chart-tooltip.visible {
+      opacity: 1;
+    }
+
+    /* ==================== EKRAN 7: SPOKOJNE DOMKNIĘCIE ==================== */
+    .closing-section {
+      min-height: 100vh;
+      width: 100%;
+      background-color: var(--bg-canvas);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px clamp(24px, 5vw, 64px);
+    }
+
+    .closing-inner {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .closing-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: clamp(32px, 6vw, 72px);
+      margin-bottom: 44px;
+    }
+
+    .closing-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .closing-metric-value {
+      font-size: clamp(44px, 5.5vw, 64px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .closing-metric-value.is-cobalt {
+      color: var(--cobalt);
+    }
+
+    .closing-metric-value.is-orange {
+      color: var(--orange);
+    }
+
+    .closing-metric-label {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .closing-headline {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: var(--ink-strong);
+      max-width: 720px;
+      margin: 0 0 24px 0;
+    }
+
+    .closing-body {
+      font-size: clamp(18px, 2vw, 20.5px);
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--ink-body);
+      max-width: 640px;
+      margin: 0;
+    }
+
+    /* ==================== RESPONSYWNOŚĆ (< 960px) ==================== */
+    @media (max-width: 960px) {
+      .scrolly-container {
+        flex-direction: column-reverse;
+        gap: 0;
+      }
+
+      .scrolly-graphic {
+        width: 100%;
+        height: 46vh;
+        min-height: 300px;
+        position: sticky;
+        top: 0;
+        background-color: var(--bg-canvas);
+        padding: 16px 0 12px 0;
+        z-index: 30;
+      }
+
+      .chart-top {
+        margin-bottom: 10px;
+      }
+
+      .chart-caption {
+        font-size: 16px;
+      }
+
+      .chart-unit {
+        display: none;
+      }
+
+      .chart-stage {
+        max-height: calc(46vh - 68px);
+      }
+
+      .scrolly-narrative {
+        width: 100%;
+      }
+
+      .step {
+        min-height: 58vh;
+        padding: 24px 0;
+      }
+
+      .step-card {
+        padding: 24px 22px;
+      }
+
+      .step-p {
+        font-size: 18px;
+      }
+    }

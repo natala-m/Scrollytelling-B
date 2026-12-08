@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lepsza segregacja, więcej śmieci</title>
+
+  <!-- DM Sans: nowoczesna, wyjątkowo czytelna czcionka bezszeryfowa z pełnym wsparciem polskich znaków -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet" />
+  <!-- Style strony -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ==================== EKRAN 1: CZYSTA STRONA TYTUŁOWA ==================== -->
+  <section class="hero-section">
+    <div class="hero-center">
+      <h1 class="hero-title">
+        <span class="line-cobalt">Lepsza segregacja,</span><br />
+        <span class="line-orange">więcej śmieci.</span>
+      </h1>
+
+      <p class="hero-deck">
+        Europa od ponad dwóch dekad rozwija systemy recyklingu. Łączna masa odpadów wytwarzanych na mieszkańca wciąż jednak rośnie.
+      </p>
+
+      <a href="#scrolly" class="hero-cta">
+        <span>Rozpocznij</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== EKRANY 2–6: SCROLLYTELLING ==================== -->
+  <section id="scrolly" class="scrolly-section">
+    <div class="scrolly-container">
+
+      <!-- LEWA KOLUMNA: Karty narracyjne -->
+      <div class="scrolly-narrative">
+
+        <!-- KROK 2 (Setup) -->
+        <article class="step is-active" data-step="2">
+          <div class="step-card">
+            <p class="step-p">
+              Od 2000 roku udział odpadów komunalnych poddawanych recyklingowi w&nbsp;krajach Unii niemal się podwoił, zbliżając się do połowy wszystkich wyrzucanych śmieci. Głównym motorem tej zmiany jest <span class="hl-cobalt">recykling</span>.
+            </p>
+            <p class="step-p">
+              Gminy rozbudowały sieci pojemników do segregacji, a&nbsp;zakłady przetwarzania zyskały nowoczesne sortownie. Krzywa skuteczności odzysku surowców systematycznie rośnie z&nbsp;dekady na dekadę.
+            </p>
+          </div>
+        </article>
+
+        <!-- KROK 3A (Pozorny sukces) -->
+        <article class="step" data-step="3A">
+          <div class="step-card">
+            <p class="step-p">
+              Patrząc wyłącznie na statystyki segregacji, europejska gospodarka obiegu zamkniętego wygląda na podręcznikowy sukces. Świadomość ekologiczna obywateli stale rośnie, a&nbsp;kolejne państwa członkowskie ograniczają składowanie odpadów na wysypiskach.
+            </p>
+          </div>
+        </article>
+
+        <!-- KROK 3B (Punkt zwrotny – zapowiedź drugiej krzywej) -->
+        <article class="step" data-step="3B">
+          <div class="step-card">
+            <p class="step-p">
+              Jednak problem przepełnionych składowisk i&nbsp;spalarni w&nbsp;całej Unii wcale nie zniknął.
+            </p>
+            <p class="step-turning-point">
+              Aby zrozumieć, dlaczego tak się dzieje, trzeba nałożyć na ten wykres <span class="hl-orange">drugą krzywą</span>.
+            </p>
+          </div>
+        </article>
+
+        <!-- KROK 4 (Conflict) -->
+        <article class="step" data-step="4">
+          <div class="step-card">
+            <p class="step-p">
+              Podczas gdy <span class="hl-cobalt">wskaźnik recyklingu</span> wyraźnie rósł, <span class="hl-orange">masa odpadów</span> wytwarzanych przez statystycznego mieszkańca UE również poszła w&nbsp;górę – przekraczając 510 kilogramów rocznie.
+            </p>
+            <p class="step-p">
+              Dwie linie ujawniają poważny problem systemowy. Wytwarzamy śmieci w&nbsp;takim tempie, że ich rosnąca masa niweluje znaczną część postępu wypracowanego przez nowoczesne sortownie.
+            </p>
+          </div>
+        </article>
+
+        <!-- KROK 5A (Pauza narracyjna – chwila na zastanowienie) -->
+        <article class="step step-pause" data-step="5A">
+          <div class="pause-inner">
+            <h2 class="pause-question">Skąd bierze się ten niepokojący wzrost?</h2>
+            <span class="pause-rule" aria-hidden="true"></span>
+          </div>
+        </article>
+
+        <!-- KROK 5B (Zoom na detale) -->
+        <article class="step" data-step="5B">
+          <div class="step-card">
+            <p class="step-p">
+              Głównym źródłem dodatkowych śmieci są <span class="hl-orange">opakowania</span> – odpowiadają za największy skok w&nbsp;ostatniej dekadzie. Drugie miejsce zajmują odpady zmieszane oraz żywnościowe, napędzane codzienną konsumpcją i&nbsp;zakupami online.
+            </p>
+            <p class="step-p">
+              Choć pojedyncze opakowania bywają lżejsze niż dawniej, Europejczycy kupują znacznie więcej produktów jednorazowych.
+            </p>
+          </div>
+        </article>
+
+        <!-- KROK 6 (Resolution – liderzy) -->
+        <article class="step" data-step="6">
+          <div class="step-card">
+            <p class="step-p">
+              Przełamanie tego negatywnego trendu jest jednak możliwe, co pokazują dane ze <span class="hl-cobalt">Słowenii i&nbsp;Belgii</span>. Oba kraje łączą wysoki recykling z&nbsp;wyraźnie niższą masą odpadów na mieszkańca niż średnia unijna.
+            </p>
+            <p class="step-p">
+              Kluczem do sukcesu okazało się połączenie systemów kaucyjnych, opłat uzależnionych od wagi odpadów zmieszanych oraz wsparcia dla ponownego użycia i&nbsp;napraw.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- PRAWA KOLUMNA: Wykres bezpośrednio na papierowym tle (ZERO ramek) -->
+      <aside id="scrolly-graphic" class="scrolly-graphic" aria-live="polite">
+        <div class="chart-shell">
+          <div class="chart-top">
+            <p id="chart-caption" class="chart-caption">Recykling odpadów komunalnych</p>
+            <span id="chart-unit" class="chart-unit">Udział w odpadach komunalnych (%)</span>
+          </div>
+
+          <div class="chart-stage">
+            <!-- SCENA A: Wykres liniowy (Kroki 2, 3A, 3B, 4, 5A) -->
+            <svg id="scene-a" class="scene-svg is-visible" viewBox="0 0 760 500" role="img" aria-label="Wykres wskaźnika recyklingu i masy odpadów komunalnych w UE">
+              <defs>
+                <linearGradient id="recycle-area-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.20" />
+                  <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.02" />
+                </linearGradient>
+                <linearGradient id="waste-divergence-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#D95D24" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#D95D24" stop-opacity="0.03" />
+                </linearGradient>
+              </defs>
+              <g id="scene-a-grid"></g>
+              <line id="baseline-50" x1="56" y1="0" x2="606" y2="0" stroke="#57534E" stroke-width="2" stroke-dasharray="6 5" opacity="0" class="svg-fade" />
+              <path id="recycle-area" fill="url(#recycle-area-grad)" opacity="1" class="svg-fade"></path>
+              <path id="scene-a-divergence" fill="url(#waste-divergence-grad)" opacity="0" class="svg-fade"></path>
+              <path id="line-recycle" fill="none" stroke="#1D4ED8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" class="line-draw"></path>
+              <path id="line-waste" fill="none" stroke="#D95D24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" class="line-draw"></path>
+              <g id="label-recycle"></g>
+              <g id="label-waste" opacity="0" class="svg-fade"></g>
+              <g id="callout-step3" opacity="0" class="svg-fade"></g>
+              <g id="scene-a-hits"></g>
+            </svg>
+
+            <!-- SCENA B: Poziomy wykres słupkowy (Krok 5B) -->
+            <svg id="scene-b" class="scene-svg" viewBox="0 0 760 500" role="img" aria-label="Główne strumienie odpadów na mieszkańca UE">
+              <g id="scene-b-content"></g>
+            </svg>
+
+            <!-- SCENA C: Rozbieżny wykres lollipop — odchylenie masy odpadów od średniej UE (Krok 6) -->
+            <svg id="scene-c" class="scene-svg" viewBox="-40 0 820 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Masa odpadów komunalnych na mieszkańca w wybranych krajach UE względem średniej">
+              <g id="scene-c-content"></g>
+            </svg>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ==================== EKRAN 7: SPOKOJNE DOMKNIĘCIE ==================== -->
+  <section class="closing-section">
+    <div class="closing-inner">
+      <div class="closing-metrics">
+        <div class="closing-metric">
+          <span class="closing-metric-value is-cobalt">+24 pp</span>
+          <span class="closing-metric-label">wzrost recyklingu (2000–2024)</span>
+        </div>
+        <div class="closing-metric">
+          <span class="closing-metric-value is-orange">517 kg</span>
+          <span class="closing-metric-label">odpadów na mieszkańca (+32 kg)</span>
+        </div>
+      </div>
+
+      <h2 class="closing-headline">
+        Historia europejskich odpadów pokazuje wyraźnie, że sama segregacja nie wystarczy.
+      </h2>
+
+      <p class="closing-body">
+        Nawet najnowocześniejsze sortownie i&nbsp;zakłady odzysku nie zrównoważą stale rosnącej masy odpadów wytwarzanych każdego dnia. Przyszłość gospodarki o&nbsp;obiegu zamkniętym zależy dziś mniej od samych pojemników, a&nbsp;znacznie bardziej od tego, ile surowców zużyjemy na początku.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tooltip -->
+  <div id="chart-tooltip" role="tooltip"></div>
+  <!-- Logika aplikacji i wykresów (100% Vanilla JS) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
