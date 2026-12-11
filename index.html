@@ -196,5 +196,19 @@
   <div id="chart-tooltip" role="tooltip"></div>
   <!-- Logika aplikacji i wykresów (100% Vanilla JS) -->
   <script src="script.js" defer></script>
+  <script>
+window.addEventListener("scroll", function() {
+  var scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+  var docHeight = Math.max(
+    document.body.scrollHeight,
+    document.documentElement.scrollHeight
+  );
+  var winHeight = window.innerHeight || document.documentElement.clientHeight;
+
+  if (scrollTop + winHeight >= docHeight - 60 || docHeight <= winHeight + 60) {
+    window.parent.postMessage({ type: "SCROLL_FINISHED" }, "*");
+  }
+});
+</script>
 </body>
 </html>
